@@ -23,6 +23,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/eb-garamond@5/400.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/la-belle-aurore@5/400.min.css" rel="stylesheet" media="print" onload="this.media='all'">
 <meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <!-- iOS launch mode is manifest-only; legacy Apple fullscreen meta breaks bottom viewport. -->
 
 <meta name="apple-mobile-web-app-title" content="Aether">
@@ -3875,14 +3876,16 @@
   .ld-head p{ margin:0; text-align:right; font-size: 11px; line-height: 1.6; color: var(--text-soft); letter-spacing: .08em; }
   .ld-head b{ font-family: var(--font-en); font-weight: 500; font-size: 16px; color: var(--text); }
   .ld-sub{ margin: 6px 0 0; font-family: var(--font-en); font-style: italic; font-size: 13px; color: var(--text-faint); }
-  .ld-plates{ position: relative; display:flex; align-items:flex-end; gap: 16px; margin-top: 20px; }
+  .ld-plates{ position: relative; display:flex; align-items:stretch; justify-content:space-between; gap: 16px; margin-top: 20px; }
   .ld-plate{ position: relative; margin: 0; padding: 4px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .ld-plate img{ display:block; width:100%; height:auto; -webkit-user-drag:none; user-select:none; }
   .ld-plate figcaption{ position:absolute; left:0; top: calc(100% + 8px); font-family: var(--font-en); font-style: italic; font-size: 13px; color: var(--text-soft); white-space: nowrap; }
   .ld-p1{ width: 56%; z-index: 2; }
   .ld-p1.wig{ animation: ldWig .5s ease-in-out; }
   @keyframes ldWig{ 0%,100%{ transform:none; } 25%{ transform: rotate(1.6deg); } 60%{ transform: rotate(-1.2deg); } 85%{ transform: rotate(.5deg); } }
-  .ld-p2{ width: 29%; }
+  .ld-p2{ width: 34%; display:flex; flex-direction:column; justify-content:flex-end;
+    background: url("laudanum-hatch.webp") center bottom / 100% auto repeat-y, rgba(255,255,255,.03); background-origin: content-box; background-clip: content-box; }
+  .ld-p2 .ld-full{ top: auto; bottom: 4px; }
   .ld-full{ position:absolute; left:4px; top:4px; width: calc(100% - 8px) !important; opacity: 0; transition: opacity 1.2s ease; }
   .ld-drop{ position:absolute; z-index: 6; width: 9px; height: 13.5px; opacity: 0; pointer-events: none; will-change: transform, opacity; transform: translate3d(-50%,0,0); }
   .ld-drop svg{ display:block; width:100%; height:100%; }
@@ -3890,24 +3893,26 @@
   .ld-rip.go{ animation: ldRip 1.4s ease-out forwards; }
   #ldR2.go{ animation-delay: .22s; } #ldR3.go{ animation-delay: .44s; }
   @keyframes ldRip{ 0%{ opacity:.95; transform: scale(.25,.35); } 100%{ opacity:0; transform: scale(1.35,1.1); } }
-  .ld-hint{ margin: 40px 0 0; text-align:center; font-size: 11px; line-height: 1.8; color: var(--text-faint); letter-spacing: .08em; }
+  .ld-hint{ margin: 42px 0 0; text-align:center; font-size: 11px; line-height: 1.8; color: var(--text-faint); letter-spacing: .08em; }
   /* 日历:灰色旧纸 + 药水渍 */
-  .ld-cal{ position: relative; margin-top: 30px; padding: 22px 18px 18px; color: #2a2018; border-radius: 2px;
-    background: url("laudanum-paper.jpg") center / cover; box-shadow: 0 18px 40px rgba(0,0,0,.6); }
-  .ld-cal::after{ content:""; position:absolute; inset:0; pointer-events:none; box-shadow: inset 0 0 60px rgba(30,25,20,.45); }
+  .ld-cal{ position: relative; isolation: isolate; margin-top: 44px; padding: 26px 18px 22px; color: #ddd8cf; }
+  .ld-cal::before{ content:""; position:absolute; inset: -14px -10px; z-index: -1; pointer-events:none;
+    background: url("laudanum-paper.jpg") center / cover; filter: grayscale(1) invert(1) brightness(.42) contrast(1.15); opacity: .55;
+    -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
   .ld-cal-h{ display:flex; justify-content:space-between; align-items:baseline; }
-  .ld-cal-h h3{ margin:0; font-family: var(--font-en); font-style: italic; font-weight: 400; font-size: 26px; color: #2a2018; }
+  .ld-cal-h h3{ margin:0; font-family: var(--font-en); font-style: italic; font-weight: 400; font-size: 26px; color: #ddd8cf; }
   .ld-cal-h nav{ position: relative; z-index: 2; }
-  .ld-cal-h button{ border:0; background: transparent; color: #5a4a3a; font-size: 20px; padding: 2px 8px; cursor: pointer; }
-  .ld-mc{ margin: 2px 0 12px; font-size: 12px; letter-spacing: .12em; color: #5a4a3a; }
-  .ld-mc b{ font-family: var(--font-en); font-size: 19px; font-weight: 500; color: #2a2018; }
+  .ld-cal-h button{ border:0; background: transparent; color: #8a857d; font-size: 20px; padding: 2px 8px; cursor: pointer; }
+  .ld-mc{ margin: 2px 0 12px; font-size: 12px; letter-spacing: .12em; color: #8a857d; }
+  .ld-mc b{ font-family: var(--font-en); font-size: 19px; font-weight: 500; color: #ddd8cf; }
   .ld-week, .ld-days{ display:grid; grid-template-columns: repeat(7, 1fr); text-align:center; }
-  .ld-week span{ font-size: 11px; color: #6a5a48; padding-bottom: 6px; }
-  .ld-day{ position: relative; height: 46px; border: 0; background: transparent; padding-top: 6px; font-family: var(--font-en); font-size: 15px; color: #2a2018; cursor: default; }
+  .ld-week span{ font-size: 11px; color: #6e6a63; padding-bottom: 6px; }
+  .ld-day{ position: relative; height: 46px; border: 0; background: transparent; padding-top: 6px; font-family: var(--font-en); font-weight: 300; font-size: 15px; color: #cfcac1; cursor: default; }
   .ld-day.has{ cursor: pointer; }
-  .ld-day .n{ position: relative; z-index: 1; text-shadow: 0 0 3px rgba(225,220,210,.7); }
-  .ld-day.today .n{ border-bottom: 1px solid #2a2018; }
-  .ld-st{ position:absolute; left:50%; top:66%; mix-blend-mode: multiply; pointer-events:none; }
+  .ld-day .n{ position: relative; z-index: 1; }
+  .ld-day.today .n{ border-bottom: 1px solid #cfcac1; }
+  .ld-st{ position:absolute; left:50%; top:66%; mix-blend-mode: screen; opacity: .9; pointer-events:none; }
   /* 面板 */
   .ld-sheet{ position: fixed; inset: 0; z-index: 240; display:flex; align-items:flex-end; justify-content:center; background: rgba(0,0,0,.5); opacity: 0; pointer-events: none; transition: opacity .22s; }
   .ld-sheet.open{ opacity: 1; pointer-events: auto; }
@@ -4975,9 +4980,16 @@ function showPanel(el){
     el.classList.add("open");
     // iPhone:从 display:none 刚显示出来的滚动区,有时不接手指,要等别的东西刷新一下才能滑。
     // 显示出来以后把它的滚动关一下再打开,逼它重新建好滚动层。
-    const sc = el.querySelector(".menu-scroll");
-    if (sc){ sc.style.overflowY = "hidden"; void sc.offsetHeight; requestAnimationFrame(() => { sc.style.overflowY = ""; }); }
+    wakeScroll(el);
   }));
+}
+/* iPhone:从 display:none 刚显示出来的滚动区,有时不接手指。等它真正画出来以后把滚动关一下再打开,
+   逼它重新建好滚动层;过一会儿再补一次,防止第一次赶在还没画好之前 */
+function wakeScroll(el){
+  const sc = el && el.querySelector(".menu-scroll"); if (!sc) return;
+  const kick = () => { if (el.classList.contains("hidden")) return; sc.style.overflowY = "hidden"; void sc.offsetHeight; requestAnimationFrame(() => { sc.style.overflowY = ""; }); };
+  requestAnimationFrame(() => requestAnimationFrame(kick));
+  clearTimeout(sc._wakeT); sc._wakeT = setTimeout(kick, 380);
 }
 function hidePanel(el){
   if (el.classList.contains("hidden")) return;
@@ -5001,8 +5013,7 @@ function setTab(tab){
       if (swap){
         clearTimeout(panelTimers.get(el));
         el.classList.add("instant"); el.classList.remove("hidden"); el.classList.add("open");
-        const sc = el.querySelector(".menu-scroll");
-        if (sc){ sc.style.overflowY = "hidden"; void sc.offsetHeight; requestAnimationFrame(() => { sc.style.overflowY = ""; }); }
+        wakeScroll(el);
         requestAnimationFrame(() => el.classList.remove("instant"));
       } else showPanel(el);
     }
@@ -5234,7 +5245,7 @@ function ldDrip(){
   if (ldBusy) return; ldBusy = true;
   const E = $("#ldEwer"), d = $("#ldDrop"); E.classList.remove("wig"); void E.offsetWidth; E.classList.add("wig");
   setTimeout(() => {
-    const P = $("#ldPlates").getBoundingClientRect(), t = $("#ldCup").getBoundingClientRect();
+    const P = $("#ldPlates").getBoundingClientRect(), t = $("#ldCup img").getBoundingClientRect();
     const tx = t.left - P.left + t.width * .5, ty = t.top - P.top + t.height * .43, sy = -60;
     Object.assign(d.style, { left: tx + "px", top: sy + "px", opacity: 1 });
     const a = d.animate([

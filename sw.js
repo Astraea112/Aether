@@ -2,7 +2,7 @@
    IMPORTANT: bump CACHE on every front-end change, or installed clients keep the
    old shell (the precached index.html won't refresh until the SW reinstalls). */
 const AI_NAME = "Orion";           // push-title fallback; keep in sync with index.html CONFIG.AI_NAME
-const CACHE = "companion-v96-kb-gap";
+const CACHE = "companion-v97-ld-plate-statusbar";
 const PRECACHE = [
   "./index.html",
   "./chat-light.webp", "./chat-lily.webp",
@@ -11,7 +11,7 @@ const PRECACHE = [
   "./avatar-sea.png", "./avatar-lily.webp",
   "./letter-mailbox.webp", "./letter-envelope.webp", "./letter-paper.webp", "./letter-pen.webp",
   "./laudanum-ewer.webp", "./laudanum-cup.webp", "./laudanum-cup-clear.webp", "./laudanum-paper.jpg",
-  "./laudanum-stain-1.webp", "./laudanum-stain-2.webp", "./laudanum-stain-3.webp", "./laudanum-stain-4.webp",
+  "./laudanum-stain-1.webp", "./laudanum-stain-2.webp", "./laudanum-stain-3.webp", "./laudanum-stain-4.webp", "./laudanum-hatch.webp",
   "./plum-intro.webp", "./plum-petal-0.webp", "./plum-petal-1.webp", "./plum-petal-2.webp",
 ];
 
